@@ -1,5 +1,6 @@
 #include <WiFi.h>
 #include "secrets.h"
+#include <SD.h>
 
 const int POWER_SENSE_PIN = 34;
 
@@ -51,6 +52,9 @@ void setup() {
   Serial.begin(115200);
   pinMode(POWER_SENSE_PIN, INPUT);
   connectWiFi();
+    if (!SD.begin(SD_CS_PIN)) {
+    Serial.println("SD card init failed");
+  }
   powerOn = readPowerState();
   sendTelegram("SvitloBot запущено");
 }
