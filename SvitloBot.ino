@@ -30,7 +30,13 @@ void sendTelegram(const String &text) {
 }
 
 void logToSD(const String &event) {
-  Serial.println("[SD] " + event);
+  File f = SD.open("/log.txt", FILE_APPEND);
+  if (!f) {
+    Serial.println("SD write failed");
+    return;
+  }
+  f.println(String(millis() / 1000) + " " + event);
+  f.close();
 }
 
 void handleCommands() {
