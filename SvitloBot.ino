@@ -22,6 +22,10 @@ void connectWiFi() {
   Serial.println(" connected");
 }
 
+void sendWeeklyStats() {
+  sendTelegram("Weekly stats: 0 outages");
+}
+
 bool readPowerState() {
   return digitalRead(POWER_SENSE_PIN) == LOW;
 }
