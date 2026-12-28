@@ -3,6 +3,7 @@
 #include <SD.h>
 
 const int POWER_SENSE_PIN = 34;
+const int SD_CS_PIN = 5;
 
 const unsigned long CHECK_INTERVAL = 1000;
 
