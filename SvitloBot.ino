@@ -23,7 +23,7 @@ void connectWiFi() {
 }
 
 void sendWeeklyStats() {
-  sendTelegram("Weekly stats: 0 outages");
+  sendTelegram("Weekly stats: 0 events");
 }
 
 bool readPowerState() {
